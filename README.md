@@ -1,14 +1,16 @@
 # MA Master Crime List — Offense Seriousness Lookup
 
 A static lookup tool over the Massachusetts Sentencing Commission's
-*Felony and Misdemeanor Master Crime List* (December 2015 edition,
-2,186 offenses). **Historical snapshot:** the Commission's current
-list runs to more than 2,600 offenses (February 2026 edition);
-offenses created or amended after December 2015 are missing or
-stale here. Citation links go to the current (unofficial) General
-Laws text at malegislature.gov. Search by keyword, citation, or section number;
-filter by seriousness level (1–9), penalty type, and Note K
-(tentative) status. Click any offense to see its position on the
+*Felony and Misdemeanor Master Crime List* (February 2026 edition,
+2,212 offenses; corpus re-extracted December 23, 2026 from the
+official mass.gov PDF). The printed list is not complete against
+current law — some post-2015 offenses are still absent and a few
+entries are stale; verified-stale entries are flagged in place and
+absence never means "no such offense." Citation links go to the
+current (unofficial) General Laws text at malegislature.gov.
+Search by keyword, citation, or section number; filter by
+seriousness level (0–9) and penalty type. This edition contains
+no Note K (tentative) rankings. Click any offense to see its position on the
 sentencing guidelines grid (Figure 3) with zone colors and
 presumptive sentence ranges across all five criminal-history columns.
 
@@ -20,8 +22,8 @@ presumptive sentence ranges across all five criminal-history columns.
   cached aggressively; subsequent searches are instant client-side
   filters.
 - Designed for legislative-drafting reference use. Source-document
-  caveats (2015 vintage, Note K tentative rankings) are surfaced in
-  the UI rather than buried.
+  caveats (edition date, source omissions, stale-in-source entries)
+  are surfaced in the UI rather than buried.
 - Hostable unchanged on GitHub Pages, Vercel, Netlify, S3, or any
   other static host (the fetch path is relative).
 
@@ -81,8 +83,8 @@ git push
 
 ### After deploy — verify it worked
 
-Visit the Pages URL. The app should load and show "Showing 2,186 of
-2,186 offenses". If you see "Failed to load data: HTTP 404", check
+Visit the Pages URL. The app should load and show "Showing 2,212 of
+2,212 offenses". If you see "Failed to load data: HTTP 404", check
 the deployed file tree by visiting your Pages URL with
 `/data/crime_list.json` appended — that file must return JSON, not
 404. If it 404s, the `data/` directory wasn't pushed.
@@ -115,9 +117,13 @@ block `fetch()` on file:// origins. Use a local server.
 
 ## Updating the corpus
 
-The corpus in `data/crime_list.json` is extracted from a 162-page
-PDF. The compact array-of-arrays format is intentional — it's
-~270 KB versus ~880 KB for the equivalent verbose JSON.
+The corpus in `data/crime_list.json` was re-extracted December 23,
+2026 from the February 2026 edition (309 PDF pages, official source
+https://www.mass.gov/doc/master-crime-list/download). Both printed
+orderings — by M.G.L. reference and by offense title — were parsed
+independently and agree field for field on all 2,212 entries. The
+compact array-of-arrays format is intentional — it's ~270 KB
+versus ~880 KB for the equivalent verbose JSON.
 
 Format:
 
@@ -142,46 +148,46 @@ explicit invalidation.
 
 ## Known caveats (also surfaced in the UI)
 
-1. **December 2015 vintage — historical snapshot.** Several material
-   amendments since (e.g., domestic A&B felony enhancement St. 2014
-   c. 260; criminal justice reform St. 2018 c. 69; bail reform).
-   The current Master Crime List (February 2026 edition) runs to
-   more than 2,600 offenses against 2,186 here. A search with no
-   match means "not in the December 2015 list," never "no such
-   offense." Verify any specific penalty against current M.G.L.
-   Extraction date is not recorded in the source files; the corpus
-   was uploaded May 9, 2026. Re-extraction from the February 2026
-   edition (307 pp.) is the scoped follow-up; it was not attempted
-   in the December 2026 labelling pass because a half-parsed dataset
-   would be worse than a labelled snapshot.
+1. **February 2026 vintage — current edition, incomplete list.**
+   The printed February 2026 list contains 2,212 entries. (The
+   "more than 2,600 offenses" figure describes the Commission's
+   *Interactive* list, not this printed edition; it is not claimed
+   here.) The list still omits some post-2015 offenses — extreme-
+   risk protection orders (c. 140, §§ 131R–131Y), bump stocks,
+   juvenile sexting (c. 272, § 29D), c. 94G cannabis offenses,
+   carfentanil — and has no first-offense under-$250 shoplifting
+   row. A search with no match means "not in the February 2026
+   list," never "no such offense." Verify any specific penalty
+   against current M.G.L.
 
-2. **Note K — tentative rankings (as of December 2015).** 372 of
-   2,186 entries (≈17%) are marked Note K — the Sentencing
-   Commission published these as working classifications but had
-   not adopted them by full vote when the December 2015 list was
-   published. They render in amber italics and can be hidden with
-   the "Hide Note K" toggle. The February 2026 edition shows no
-   Note K entries, so some amber rankings may since have been
-   adopted; the UI dates the status rather than silently clearing it.
+2. **No Note K tentative rankings in this edition.** The December
+   2015 edition had 372 tentative (Note K) entries; the February
+   2026 edition has none — Note K survives only as a glossary
+   definition. Level 0 is new (9 entries): no incarceration,
+   probation, supervision, fees, or fines. The three level-`*`
+   cloning rows (c. 111L, § 8) carry no Note K and are shown as
+   final; `*` is unexplained in the glossary.
 
 3. **Extraction artifacts.** The corpus was extracted by
-   character-level coordinate parsing from the source PDF. A small
-   number of records have minor formatting irregularities (e.g.,
-   wrapped-line citations that bled across columns). The offense
-   title, level, citation, and penalty type are reliable; some
-   staircase-factor and notes fields have residual fragments. Search
-   treats all columns as one case-insensitive corpus, so this rarely
-   affects findability.
+   word-coordinate parsing from the source PDF, cross-checked
+   between the two printed orderings (identical field for field)
+   and against a 24-row stratified sample (24/24). Residual
+   irregularities are the source's own: retained typos (e.g.
+   "REGISRATION"), 71 titles with an embedded mid-title citation,
+   52 rows with blank penalty type as printed. Search treats all
+   columns as one case-insensitive corpus.
 
-4. **Verified stale entries are flagged in place.** A December 23,
-   2026 check verified specific stale sets — c. 266 titles carrying
-   the old $250 threshold (raised to $1,200 by St. 2018, c. 69),
-   shoplifting over $100 (now $250), pre-2020 c. 112 abortion
-   entries (recast by St. 2020, c. 263), marihuana-possession rows,
-   and the fentanyl-trafficking entry's blank mandatory floor.
-   Those rows carry a "stale — see detail" tag with the reason.
-   The flag set is exact, not exhaustive: unflagged entries can
-   still be stale.
+4. **Verified stale-in-source entries are flagged in place.** A
+   December 23, 2026 check verified that the February 2026 list
+   still carries pre-2020 c. 112 abortion entries (recast by
+   St. 2020, c. 263), marihuana-possession rows, and a fentanyl-
+   trafficking entry with no mandatory-minimum floor shown. Those
+   7 rows carry a "stale — see detail" tag with the reason. The
+   flag set is exact, not exhaustive. The 2015-era flags are
+   resolved: larceny titles now carry the $1,200 threshold and
+   shoplifting the $250 threshold; remaining c. 266 $250 titles
+   (elder/disabled larceny, library materials) state current
+   statutory thresholds and are not flagged.
 
 5. **Keyword vocabulary mismatch.** The source uses MA-specific
    shorthand: `B&E` (not "breaking"), `OUI` (not "DUI"), `A&B` (not
@@ -190,16 +196,16 @@ explicit invalidation.
    surfaces a few common aliases; a deliberate synonym layer would be
    a worthwhile future addition.
 
-6. **Sentencing grid is also 2015-vintage.** The grid shown in the
-   reference panel is Figure 3 from the same December 2015
-   publication. The MA grid hasn't been formally re-promulgated
-   since. Treat the grid as a structural reference, not a current
-   sentencing calculator.
+6. **Sentencing grid vintage.** The grid shown in the reference
+   panel is Figure 3 (levels 0–9). Treat the grid as a structural
+   reference, not a current sentencing calculator.
 
 ## Source
 
 Massachusetts Sentencing Commission, *Felony and Misdemeanor Master
-Crime List: Reference List of Massachusetts Sentencing Laws and
-Cases* (Dec. 2015). 162 pp. OCLC 945770334. Sentencing zones and
+Crime List* (February 2026), official source
+https://www.mass.gov/doc/master-crime-list/download (309 PDF pages;
+re-extracted December 23, 2026). Prior corpus: December 2015
+edition, 162 pp., OCLC 945770334. Sentencing zones and
 2/3-of-maximum parole rule are drawn from *Sentencing Guidelines:
 Step 5, Chapter 5* (Mass.gov, April 26, 2019).

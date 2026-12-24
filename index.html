@@ -744,13 +744,12 @@
   <header class="masthead">
     <div class="commonwealth">Commonwealth of Massachusetts · Sentencing Commission</div>
     <h1>Master Crime List <em>— Offense Seriousness Lookup</em></h1>
-    <div class="sub">Historical snapshot — December 2015 edition · Felony &amp; Misdemeanor offenses on the sentencing guidelines grid · 2,186 entries</div>
+    <div class="sub">February 2026 edition · Felony &amp; Misdemeanor offenses on the sentencing guidelines grid · 2,212 entries</div>
   </header>
 
   <div class="caveat">
     <strong>Source notice — read before use</strong>
-    <span class="lede">Historical snapshot: this list reflects the Sentencing Commission's December 2015 publication, not the current Master Crime List.</span> The Commission's current list runs to more than 2,600 offenses (February 2026 edition); offenses created or amended after December 2015 will be missing or stale here. Corpus extracted from the December 2015 edition (162 pp.); extraction date not recorded in the source files, corpus as uploaded May 9, 2026.
-    Many penalty provisions have been amended since (e.g., domestic-violence felony enhancements added by St. 2014, c. 260; criminal-justice reform St. 2018, c. 69; bail reform). Verify any entry against current M.G.L. before relying on it. Items shown in <em style="color:var(--warn);font-weight:600;">amber italics</em> are <strong style="color:var(--warn)">Note K — tentative</strong> rankings never adopted by full commission vote as of December 2015 (372 of 2,186, ≈ 17%). Tentative status is itself as of December 2015: the February 2026 edition shows no Note K entries, so some amber rankings may since have been adopted.
+    <span class="lede">Current edition: this list reflects the Sentencing Commission's February 2026 publication.</span> Corpus re-extracted December 23, 2026 from the official February 2026 edition (309 PDF pages; main list by M.G.L. reference and by offense title — both orderings parse to the same 2,212 entries, field for field). The printed list is not complete against current law: some post-2015 offenses are still absent (e.g., extreme-risk protection orders, bump stocks, juvenile sexting under c. 272, § 29D, c. 94G cannabis offenses), and a few entries are stale against current M.G.L. — those verified stale are flagged in place. Absence here does not mean no such offense exists. Verify any entry against current M.G.L. before relying on it. This edition contains no Note K (tentative) rankings; the December 2015 edition's 372 tentative rankings are gone. Level 0 is new in this edition: no incarceration, probation, supervision, fees, or fines.
   </div>
 
   <details class="grid-panel" id="grid-panel">
@@ -770,6 +769,7 @@
   <div class="filters">
     <div class="filter-group">
       <span class="filter-label">Level</span>
+      <button class="chip level-chip" data-level="0">0</button>
       <button class="chip level-chip" data-level="1">1</button>
       <button class="chip level-chip" data-level="2">2</button>
       <button class="chip level-chip" data-level="3">3</button>
@@ -785,21 +785,18 @@
       <button class="chip" data-penalty="Felony">Felony</button>
       <button class="chip" data-penalty="Misd.">Misdemeanor</button>
     </div>
-    <div class="filter-group">
-      <label class="toggle"><input type="checkbox" id="hide-tentative"> <span>Hide Note K (tentative)</span></label>
-    </div>
     <button id="clear-all" class="clear-btn">Clear all filters</button>
   </div>
 
   <div class="status-row">
-    <div class="count">Showing <strong id="count">2,186</strong> of 2,186 offenses</div>
+    <div class="count">Showing <strong id="count">2,212</strong> of 2,212 offenses</div>
     <div id="histogram" class="histogram" title="Distribution by level"></div>
   </div>
 
   <ul id="results" class="results"></ul>
   <div id="empty" class="empty-state" style="display:none;">
     <div class="big">No offenses match.</div>
-    <div class="hint">No match in the December 2015 list. The offense may have been created or renamed after December 2015 — absence here does not mean no such offense exists. Check current M.G.L. or the Sentencing Commission's current Master Crime List.</div>
+    <div class="hint">No match in the February 2026 list. The offense may have been created or renamed after February 2026, or omitted from the Commission's list — absence here does not mean no such offense exists. Check current M.G.L. or the Sentencing Commission's current Master Crime List.</div>
     <div class="hint">Try MA-specific terminology: <kbd>B&amp;E</kbd> (not "breaking"), <kbd>OUI</kbd> (not "DUI"), <kbd>A&amp;B</kbd>, <kbd>UFL</kbd>, or search by citation like <kbd>c. 265 s. 13A</kbd>.</div>
   </div>
 
@@ -816,10 +813,11 @@
       <dt>Note H</dt><dd>Defendant's criminal-history group is enhanced as described in the Sentencing Guide.</dd>
       <dt>Note I</dt><dd>Same level as the underlying substantive offense; no sentence may exceed the statutory maximum.</dd>
       <dt>Note J</dt><dd>One level lower than the underlying substantive offense; no sentence may exceed the statutory maximum.</dd>
-      <dt style="color:var(--warn)">Note K</dt><dd style="color:var(--warn)"><strong>Tentative ranking — not adopted by full commission vote as of Dec. 2015.</strong> Treat as advisory only. The Feb. 2026 edition shows no Note K entries; status may have changed since.</dd>
+      <dt>Note K</dt><dd>Tentative ranking — not adopted by full commission vote. Defined in the February 2026 glossary, but no entry in this edition carries it (the December 2015 edition had 372).</dd>
+      <dt>Level 0</dt><dd>New in this edition: no incarceration, probation, supervision, fees, or fines (9 entries).</dd>
     </dl>
     <div class="colophon">
-      Historical snapshot. Data extracted from the Massachusetts Sentencing Commission, <em>Felony and Misdemeanor Master Crime List</em> (Dec. 2015). 162 pp., OCLC 945770334. Extraction date not recorded in the source files; corpus as uploaded May 9, 2026. Citation links go to the current (unofficial) General Laws text at malegislature.gov; the printed Official Edition controls. Levels in parentheses ( ) in the original indicate Note K tentative status. Where the source omits a penalty type or sentence range, the omission is preserved.
+      Data re-extracted December 23, 2026 from the Massachusetts Sentencing Commission, <em>Felony and Misdemeanor Master Crime List</em> (February 2026), official source at mass.gov. 309 PDF pages; both printed orderings (by M.G.L. reference and by offense title) were parsed and agree field for field on all 2,212 entries. Citation links go to the current (unofficial) General Laws text at malegislature.gov; the printed Official Edition controls. Where the source omits a penalty type or sentence range, the omission is preserved. Source typos are retained as printed.
     </div>
   </footer>
 
@@ -1051,20 +1049,21 @@
       m[1].toUpperCase() + '/Section' + m[2].toUpperCase();
   }
 
-  // ── Verified stale entries (Dec. 23, 2026 check) ────────
-  // Exact sets verified against current law; not a blanket guess.
+  // ── Verified stale entries (Dec. 23, 2026 check, Feb. 2026 list) ──
+  // Faithful to the Feb. 2026 source, stale against current law.
+  // Exact sets verified; not a blanket guess. The Dec. 2015 flags for
+  // c. 266 $250 larceny titles and shoplifting over $100 are gone:
+  // the Feb. 2026 list carries the $1,200 / $250 thresholds, and the
+  // remaining c. 266 $250 titles (elder/disabled larceny, library
+  // materials) state current statutory thresholds.
   function staleNote(ref, title) {
     ref = ref || ''; title = title || '';
-    if (/^c\. 266 s\. 30A/.test(ref) && title.indexOf('SHOPLIFTING') === 0)
-      return 'Stale threshold: shoplifting now turns on $250 (level 1 in the current list), not $100.';
-    if (/^c\. 266/.test(ref) && title.indexOf('$250') !== -1)
-      return 'Stale threshold: the $250 line in this 2015 title was raised to $1,200 by St. 2018, c. 69. Verify the current threshold in M.G.L.';
     if (/^c\. 112 s\. 12[LMOP]/.test(ref) && title.indexOf('ABORTION') !== -1)
-      return 'Stale entry: c. 112, §§ 12L–12P were recast by the ROE Act, St. 2020, c. 263; this title and citation no longer match current law.';
+      return 'Stale in source: the February 2026 list still carries the pre-2020 c. 112, §§ 12L–12P abortion entries; those sections were recast by the ROE Act, St. 2020, c. 263. This title and citation no longer match current law.';
     if (title.indexOf('MARIHUANA +1 OZ, POSSESS') === 0)
-      return 'Stale entry: possession of one ounce or less of marihuana was decriminalized in 2008 and adult use legalized by St. 2016, c. 334; verify current law before relying on this entry.';
+      return 'Stale in source: possession of one ounce or less of marihuana was decriminalized in 2008 and adult use legalized by St. 2016, c. 334; the February 2026 list still carries this entry. Verify current law before relying on it.';
     if (title.indexOf('FENTANYL, TRAFFICK') === 0)
-      return 'Incomplete entry: tentative ranking and the mandatory-minimum floor is blank in the 2015 source. Verify against c. 94C, § 32E(c½) as amended.';
+      return 'Incomplete entry: the February 2026 list shows no mandatory-minimum floor for fentanyl trafficking. Verify against c. 94C, § 32E(c½) as amended.';
     return null;
   }
 
@@ -1138,7 +1137,7 @@
         detailHtml += '<div class="note-explainer"><strong style="color:var(--warn)">Stale entry (verified Dec. 2026):</strong> ' + escapeHtml(stale) + '</div>';
       }
       if (lvlStat === 'T') {
-        detailHtml += '<div class="note-explainer"><strong style="color:var(--warn)">Note K (tentative, as of Dec. 2015):</strong> This ranking had not been adopted by a vote of the full commission when the December 2015 list was published. The February 2026 edition shows no Note K entries, so this status may since have changed. Use with caution.</div>';
+        detailHtml += '<div class="note-explainer"><strong style="color:var(--warn)">Note K (tentative):</strong> This ranking has not been adopted by a vote of the full commission. Use with caution.</div>';
       }
       // Grid row context — only when we have a numeric level
       if (lvlNum && /^\d+$/.test(lvlNum) && GRID[parseInt(lvlNum, 10)]) {
@@ -1201,7 +1200,7 @@
     // Histogram
     let maxCount = 0;
     Object.values(histo).forEach(v => { if (v > maxCount) maxCount = v; });
-    const labels = ['1','2','3','4','5','6','7','8','9'];
+    const labels = ['0','1','2','3','4','5','6','7','8','9'];
     histEl.innerHTML = labels.map(l => {
       const c = histo[l] || 0;
       const h = maxCount ? Math.max(2, Math.round(20 * c / maxCount)) : 0;
@@ -1256,7 +1255,8 @@
     });
   });
 
-  document.getElementById('hide-tentative').addEventListener('change', e => {
+  const hideTentativeEl = document.getElementById('hide-tentative');
+  if (hideTentativeEl) hideTentativeEl.addEventListener('change', e => {
     state.hideTentative = e.target.checked;
     render();
   });
@@ -1270,7 +1270,7 @@
     state.hideTentative = false;
     state.expanded.clear();
     document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
-    document.getElementById('hide-tentative').checked = false;
+    const ht = document.getElementById('hide-tentative'); if (ht) ht.checked = false;
     render();
   });
 
