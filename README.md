@@ -2,7 +2,11 @@
 
 A static lookup tool over the Massachusetts Sentencing Commission's
 *Felony and Misdemeanor Master Crime List* (December 2015 edition,
-2,186 offenses). Search by keyword, citation, or section number;
+2,186 offenses). **Historical snapshot:** the Commission's current
+list runs to more than 2,600 offenses (February 2026 edition);
+offenses created or amended after December 2015 are missing or
+stale here. Citation links go to the current (unofficial) General
+Laws text at malegislature.gov. Search by keyword, citation, or section number;
 filter by seriousness level (1–9), penalty type, and Note K
 (tentative) status. Click any offense to see its position on the
 sentencing guidelines grid (Figure 3) with zone colors and
@@ -138,16 +142,27 @@ explicit invalidation.
 
 ## Known caveats (also surfaced in the UI)
 
-1. **December 2015 vintage.** Several material amendments since
-   (e.g., domestic A&B felony enhancement St. 2014 c. 260; criminal
-   justice reform St. 2018 c. 69; bail reform). Verify any specific
-   penalty against current M.G.L.
+1. **December 2015 vintage — historical snapshot.** Several material
+   amendments since (e.g., domestic A&B felony enhancement St. 2014
+   c. 260; criminal justice reform St. 2018 c. 69; bail reform).
+   The current Master Crime List (February 2026 edition) runs to
+   more than 2,600 offenses against 2,186 here. A search with no
+   match means "not in the December 2015 list," never "no such
+   offense." Verify any specific penalty against current M.G.L.
+   Extraction date is not recorded in the source files; the corpus
+   was uploaded May 9, 2026. Re-extraction from the February 2026
+   edition (307 pp.) is the scoped follow-up; it was not attempted
+   in the December 2026 labelling pass because a half-parsed dataset
+   would be worse than a labelled snapshot.
 
-2. **Note K — tentative rankings.** 372 of 2,186 entries (≈17%) are
-   marked Note K — the Sentencing Commission published these as
-   working classifications but never adopted them by full vote. They
-   render in amber italics and can be hidden with the "Hide Note K"
-   toggle.
+2. **Note K — tentative rankings (as of December 2015).** 372 of
+   2,186 entries (≈17%) are marked Note K — the Sentencing
+   Commission published these as working classifications but had
+   not adopted them by full vote when the December 2015 list was
+   published. They render in amber italics and can be hidden with
+   the "Hide Note K" toggle. The February 2026 edition shows no
+   Note K entries, so some amber rankings may since have been
+   adopted; the UI dates the status rather than silently clearing it.
 
 3. **Extraction artifacts.** The corpus was extracted by
    character-level coordinate parsing from the source PDF. A small
@@ -158,14 +173,24 @@ explicit invalidation.
    treats all columns as one case-insensitive corpus, so this rarely
    affects findability.
 
-4. **Keyword vocabulary mismatch.** The source uses MA-specific
+4. **Verified stale entries are flagged in place.** A December 23,
+   2026 check verified specific stale sets — c. 266 titles carrying
+   the old $250 threshold (raised to $1,200 by St. 2018, c. 69),
+   shoplifting over $100 (now $250), pre-2020 c. 112 abortion
+   entries (recast by St. 2020, c. 263), marihuana-possession rows,
+   and the fentanyl-trafficking entry's blank mandatory floor.
+   Those rows carry a "stale — see detail" tag with the reason.
+   The flag set is exact, not exhaustive: unflagged entries can
+   still be stale.
+
+5. **Keyword vocabulary mismatch.** The source uses MA-specific
    shorthand: `B&E` (not "breaking"), `OUI` (not "DUI"), `A&B` (not
    "battery"), `UFL` (unlawful firearm), etc. Searches for English
    concept words sometimes return zero hits. The empty-state hint
    surfaces a few common aliases; a deliberate synonym layer would be
    a worthwhile future addition.
 
-5. **Sentencing grid is also 2015-vintage.** The grid shown in the
+6. **Sentencing grid is also 2015-vintage.** The grid shown in the
    reference panel is Figure 3 from the same December 2015
    publication. The MA grid hasn't been formally re-promulgated
    since. Treat the grid as a structural reference, not a current
