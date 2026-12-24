@@ -67,6 +67,23 @@ if (html.includes('Historical snapshot')) {
   failures++; console.error('FAIL stale historical-snapshot label remains');
 }
 
+// Level 0 dedicated note (Dec. 23, 2026): present at the filter,
+// shown only when level 0 is selected, with origin/advisory copy
+// and the Commission guidelines link.
+for (const s of [
+  'id="level0-note"',
+  'Level 0 — why zero?',
+  'November 2017 revision of the advisory sentencing guidelines',
+  'adjudication without more',
+  'advisory only and have never been enacted',
+  'Only nine offenses are ranked level 0',
+  'assigned level 0 for criminal-history purposes',
+  'https://www.mass.gov/info-details/sentencing-guidelines-step-3-chapter-3',
+  "level0Note.classList.toggle('show', state.levels.has('0'))",
+]) {
+  if (!html.includes(s)) { failures++; console.error('FAIL level 0 note missing: ' + s); }
+}
+
 // Dataset counts (Feb. 2026 re-extraction, Dec. 23, 2026)
 const F = {};
 data.fields.forEach((name, i) => { F[name] = i; });
