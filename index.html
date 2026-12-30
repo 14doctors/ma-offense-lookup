@@ -771,7 +771,7 @@
   <details class="grid-panel" id="grid-panel">
     <summary>
       <strong>Sentencing Guidelines Grid</strong>
-      <span class="ref">Figure 3 · Mass. Sentencing Commission reference</span>
+      <span class="ref">Figure 3 · Mass. Sentencing Commission advisory reference</span>
     </summary>
     <div class="body" id="grid-body"><!-- table rendered by JS --></div>
   </details>
@@ -868,15 +868,15 @@
 
   // ── Sentencing Grid (Figure 3) ────────────────────────
   // Cell ranges are MAXIMUM sentence ranges (Not More Than).
-  // Minimum = 2/3 of max (Not Less Than) — also the parole eligibility date.
+  // Figure 3 describes a two-thirds minimum and initial parole eligibility within the advisory guidelines.
   // Zones: I=Incarceration, D=Discretionary, M=Intermediate Sanction only, N=No Supervision.
   const GRID = {
-    9: { ex: 'Murder',                     ranges:['Life','Life','Life','Life','Life'],            zones:'IIIII', prob:'3 Yrs' },
+    9: { ex: 'Murder',                     ranges:['Life','Life','Life','Life','Life'],            zones:'IIIII', prob:''       },
     8: { ex: 'Manslaughter (Voluntary)',   ranges:['96–144','108–162','120–180','144–216','204–306'], unit:'Mos.', zones:'IIIII', prob:'3 Yrs' },
     7: { ex: 'Armed Robbery (Gun)',        ranges:['60–90','68–102','84–126','108–162','160–240'],   unit:'Mos.', zones:'IIIII', prob:'3 Yrs' },
     6: { ex: 'Manslaughter (Involuntary)', ranges:['40–60','45–67','50–75','60–90','80–120'],         unit:'Mos.', zones:'IIIII', prob:'3 Yrs' },
-    5: { ex: 'Indecent A&B on Child <14',  ranges:['12–36','24–36','36–54','48–72','60–90'],          unit:'Mos.', zones:'DIIII', prob:'2 Yrs' },
-    4: { ex: 'Larceny From a Person',      ranges:['0–24','3–30','6–30','20–30','24–36'],             unit:'Mos.', zones:'DDIII', prob:'2 Yrs' },
+    5: { ex: 'Indecent A&B on Child <14',  ranges:['12–36','24–36','36–54','48–72','60–90'],          unit:'Mos.', zones:'DDIII', prob:'2 Yrs' },
+    4: { ex: 'Larceny From a Person',      ranges:['0–24','3–30','6–30','20–30','24–36'],             unit:'Mos.', zones:'DDDII', prob:'2 Yrs' },
     3: { ex: 'A&B DW (no/minor injury)',   ranges:['0–12','0–15','0–18','0–24','6–24'],               unit:'Mos.', zones:'DDDDD', prob:'2 Yrs' },
     2: { ex: 'Assault',                    ranges:['—','0–6','0–6','0–9','0–12'],                     unit:'Mos.', zones:'MDDDD', prob:'1 Yr'  },
     1: { ex: 'Operating Aft. Susp. Lic.',  ranges:['—','—','—','0–3','0–6'],                          unit:'Mos.', zones:'MMMDD', prob:'1 Yr'  },
@@ -890,7 +890,7 @@
     {col:'E', label:'Serious Violent'}
   ];
   const ZONES = {
-    I: {name:'Incarceration',        desc:'Mandatory incarceration; intermediate sanctions require departure.'},
+    I: {name:'Incarceration',        desc:'Within the advisory guidelines, intermediate sanctions require a departure.'},
     D: {name:'Discretionary',        desc:'Both incarceration and intermediate sanctions are within guidelines.'},
     M: {name:'Intermediate Sanction', desc:'Only intermediate sanctions within guidelines; incarceration requires departure.'},
     N: {name:'No Supervision',       desc:'No incarceration, probation, supervision, fees, or fines.'}
@@ -903,7 +903,7 @@
     HISTORY.forEach(h => {
       html += '<th><span class="hist-letter">' + h.col + '</span>' + escapeHtml(h.label) + '</th>';
     });
-    html += '<th>Probation</th></tr></thead><tbody>';
+    html += '<th>Suggested max. probation</th></tr></thead><tbody>';
     // Levels 9 down to 0
     for (let lvl = 9; lvl >= 0; lvl--) {
       const g = GRID[lvl];
@@ -932,7 +932,7 @@
     });
     html += '</div>';
     // 2/3 rule
-    html += '<div class="grid-rule"><strong>How to read a cell</strong>The numbers are the <em>maximum</em> sentence range (Not More Than) from which the judge selects an upper bound. The <em>minimum</em> sentence (Not Less Than) is two-thirds of the chosen maximum and sets the initial parole-eligibility date. No sentence may exceed the statutory maximum.</div>';
+    html += '<div class="grid-rule"><strong>How to read a cell</strong>The <a href="https://www.mass.gov/doc/figure-3-sentencing-guidelines-grid/download" target="_blank" rel="noopener">Commission’s advisory Figure 3</a> gives a range for the <em>maximum</em> sentence (Not More Than) and describes a minimum of two-thirds of the chosen maximum as the initial parole-eligibility date under the guidelines. The guidelines have not been enacted; this is not a legally binding sentence or parole calculation. Check the governing statutes, including mandatory minima and statutory maximums.</div>';
     body.innerHTML = html;
 
     // Wire up cell clicks → filter by level
@@ -966,7 +966,7 @@
       html += '<div class="head"><span class="letter">' + h.col + '</span>' + escapeHtml(h.label) + '</div>';
     });
     html += '<div class="prob-cell">';
-    if (g.prob) html += '<span>Max&nbsp;Probation<br><strong>' + escapeHtml(g.prob) + '</strong></span>';
+    if (g.prob) html += '<span>Suggested max.<br>probation<br><strong>' + escapeHtml(g.prob) + '</strong></span>';
     else html += '<span style="color:var(--ink-faint);">—</span>';
     html += '</div>';
     // Second row: cells
@@ -981,7 +981,7 @@
     }
     html += '</div>';
     // Note
-    html += '<div class="row-context-note"><strong>Read across:</strong> the offense\'s seriousness level (' + escapeHtml(level) + ') sets the row; the defendant\'s criminal-history category (A–E) sets the column. Each cell is the <em>maximum</em> sentence range (Not More Than). The minimum (Not Less Than) is 2/3 of the chosen max and is also the parole-eligibility date.</div>';
+    html += '<div class="row-context-note"><strong>Read across:</strong> the offense\'s seriousness level (' + escapeHtml(level) + ') sets the row; the defendant\'s criminal-history category (A–E) sets the column. Each cell is the advisory <em>maximum</em> sentence range (Not More Than). Figure 3 describes a two-thirds minimum as the initial parole-eligibility date under the guidelines. Actual sentences and parole eligibility depend on governing law; this grid is not a calculator.</div>';
     html += '</div>';
     return html;
   }
